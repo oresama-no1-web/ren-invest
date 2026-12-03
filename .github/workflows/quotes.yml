@@ -2,9 +2,12 @@ name: Update quotes
 on:
   workflow_dispatch:
   schedule:
-    - cron: '7,22,37,52 0-6 * * 1-5'
+    - cron: '2-57/5 0-6 * * 1-5'
 permissions:
   contents: write
+concurrency:
+  group: quotes
+  cancel-in-progress: false
 jobs:
   quotes:
     runs-on: ubuntu-latest
