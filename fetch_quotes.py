@@ -46,6 +46,10 @@ def get_nav():
     raise ValueError('MUFG fund NAV or date not found')
 try:
     out['03311187']=get_nav()
+    f=out['03311187']
+    hist={v['date']:v['price'] for v in old.get('03311187',{}).get('history',[]) if 'date' in v and 'price' in v}
+    hist[f['date']]=f['price']
+    f['history']=[{'date':d,'price':hist[d]} for d in sorted(hist)[-31:]]
 except Exception as e:
     print('03311187',type(e).__name__,str(e))
     out['03311187']={**old.get('03311187',{}),'ok':False}
