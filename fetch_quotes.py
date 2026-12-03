@@ -6,11 +6,16 @@ out={}
 for code in ('6315','3697','5803','6323','SPCX','JPY=X','VTI','IVV','VEA','VWO','IAGG','GLDM','IYR'):
     try:
         symbol=code+'.T' if code.isdigit() else code
-        url=f'https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=1d&interval=1d'
+        url=f'https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=1mo&interval=1d'
         req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
-        with urllib.request.urlopen(req,timeout=20) as r: m=json.load(r)['chart']['result'][0]['meta']
+        with urllib.request.urlopen(req,timeout=20) as r: result=json.load(r)['chart']['result'][0]
+        m=result['meta']
         assert m['symbol']==symbol and m['currency']==('USD' if not code.isdigit() and code!='JPY=X' else 'JPY') and m['regularMarketPrice']>0 and m['regularMarketTime']>0
         out[code]={'price':m['regularMarketPrice'],'time':m['regularMarketTime'],'ok':True}
+        if code in ('6315','3697','5803','6323','SPCX'):
+            closes=result.get('indicators',{}).get('quote',[{}])[0].get('close',[])
+            stamps=result.get('timestamp',[])
+            out[code]['history']=[{'time':t,'price':v} for t,v in zip(stamps,closes) if isinstance(v,(int,float)) and v>0]
     except Exception as e:
         print(code,type(e).__name__,str(e))
         out[code]={**old.get(code,{}),'ok':False}
