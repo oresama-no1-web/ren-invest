@@ -20,17 +20,32 @@ for code in ('6315','3697','5803','6323','SPCX','JPY=X','VTI','IVV','VEA','VWO',
         print(code,type(e).__name__,str(e))
         out[code]={**old.get(code,{}),'ok':False}
     time.sleep(2)
-try:
-    symbol='03311187'
-    req=urllib.request.Request('https://query1.finance.yahoo.com/v8/finance/chart/'+symbol+'.T?range=1mo&interval=1d',headers={'User-Agent':'Mozilla/5.0'})
+def get_nav():
+    url='https://fs.bk.mufg.jp/webasp/mufg/fund/detail/chart/m00355320.html'
+    req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept-Language':'ja'})
     with urllib.request.urlopen(req,timeout=20) as r:
-        result=json.load(r)['chart']['result'][0]
-    m=result['meta']
-    assert m['symbol']==symbol+'.T' and m['currency']=='JPY' and m.get('instrumentType')=='MUTUALFUND'
-    price=m['regularMarketPrice']
-    date=datetime.datetime.fromtimestamp(m['regularMarketTime'],datetime.timezone(datetime.timedelta(hours=9))).date()
-    assert price>0
-    out[symbol]={'price':price,'date':date.isoformat(),'ok':True}
+        data=r.read()
+        enc=r.headers.get_content_charset()
+    import unicodedata
+    for encoding in (enc,'utf-8','cp932','euc_jp'):
+        if not encoding: continue
+        try: raw=data.decode(encoding)
+        except (UnicodeError,LookupError): continue
+        raw=re.sub(r'<(script|style)\b[^>]*>.*?</\1>',' ',raw,flags=re.I|re.S)
+        plain=unicodedata.normalize('NFKC',html.unescape(re.sub(r'<[^>]+>',' ',raw)))
+        plain=re.sub(r'\s+',' ',plain)
+        if not re.search(r'eMAXIS\s*Slim\s*米国株式\s*\(S&P\s*500\)',plain,re.I): continue
+        price=re.search(r'基準価額\s*[?？]?\s*([\d,]+)\s*円',plain)
+        date=re.search(r'基準日\s*[:：]?\s*(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日',plain)
+        if price and date:
+            d=datetime.date(*map(int,date.groups()))
+            v=int(price[1].replace(',',''))
+            today=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
+            if 0<v and 0<=(today-d).days<=14:
+                return {'price':v,'date':d.isoformat(),'ok':True,'source':url}
+    raise ValueError('MUFG fund NAV or date not found')
+try:
+    out['03311187']=get_nav()
 except Exception as e:
     print('03311187',type(e).__name__,str(e))
     out['03311187']={**old.get('03311187',{}),'ok':False}
