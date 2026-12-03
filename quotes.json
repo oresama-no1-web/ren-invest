@@ -1,9 +1,9 @@
 {
-  "checked": "2026-12-03T06:39:55.214935+00:00",
+  "checked": "2026-12-03T06:44:13.770172+00:00",
   "quotes": {
     "6315": {
       "price": 2631.0,
-      "time": 1796279059,
+      "time": 1796279100,
       "ok": true,
       "history": [
         {
@@ -93,8 +93,8 @@
       ]
     },
     "3697": {
-      "price": 1181.0,
-      "time": 1796279068,
+      "price": 1180.5,
+      "time": 1796279098,
       "ok": true,
       "history": [
         {
@@ -179,13 +179,13 @@
         },
         {
           "time": 1796256000,
-          "price": 1181.0
+          "price": 1180.5
         }
       ]
     },
     "5803": {
-      "price": 2614.0,
-      "time": 1796279070,
+      "price": 2614.5,
+      "time": 1796279099,
       "ok": true,
       "history": [
         {
@@ -270,13 +270,13 @@
         },
         {
           "time": 1796256000,
-          "price": 2614.0
+          "price": 2614.5
         }
       ]
     },
     "6323": {
-      "price": 3251.0,
-      "time": 1796279072,
+      "price": 3253.0,
+      "time": 1796279099,
       "ok": true,
       "history": [
         {
@@ -361,7 +361,7 @@
         },
         {
           "time": 1796256000,
-          "price": 3251.0
+          "price": 3253.0
         }
       ]
     },
@@ -457,9 +457,9 @@
       ]
     },
     "JPY=X": {
-      "price": 160.983,
-      "time": 1796279852,
-      "ok": false
+      "price": 160.956,
+      "time": 1796280235,
+      "ok": true
     },
     "VTI": {
       "price": 364.51,
@@ -500,7 +500,13 @@
       "price": 43916,
       "date": "2026-12-02",
       "ok": true,
-      "source": "https://fs.bk.mufg.jp/webasp/mufg/fund/detail/chart/m00355320.html"
+      "source": "https://fs.bk.mufg.jp/webasp/mufg/fund/detail/chart/m00355320.html",
+      "history": [
+        {
+          "date": "2026-12-02",
+          "price": 43916
+        }
+      ]
     }
   }
 }
