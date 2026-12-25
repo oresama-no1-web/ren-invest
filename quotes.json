@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-25T13:02:11.340400+00:00",
+  "checked": "2026-12-25T13:49:11.665817+00:00",
   "quotes": {
     "6315": {
       "price": 2578.0,
@@ -491,7 +491,7 @@
     "JPY=X": {
       "price": 161.8,
       "time": 1798186782,
-      "ok": true
+      "ok": false
     },
     "VTI": {
       "price": 364.72,
@@ -529,8 +529,8 @@
       "ok": true
     },
     "03311187": {
-      "price": 44085,
-      "date": "2026-12-24",
+      "price": 44417,
+      "date": "2026-12-25",
       "ok": true,
       "source": "https://fs.bk.mufg.jp/webasp/mufg/fund/detail/chart/m00355320.html",
       "history": [
@@ -601,6 +601,10 @@
         {
           "date": "2026-12-24",
           "price": 44085
+        },
+        {
+          "date": "2026-12-25",
+          "price": 44417
         }
       ]
     }
